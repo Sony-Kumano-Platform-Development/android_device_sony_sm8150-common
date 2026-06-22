@@ -62,8 +62,11 @@ libs_add_vendor_suffix = (
 )
 
 blob_fixups: blob_fixups_user_type = {
+        'system/framework/WfdCommon.jar': blob_fixup()
+            .apktool_patch('blob-patches/WfdCommon.patch'),
+        'system_ext/lib64/libwfdservice.so': blob_fixup()
+            .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
         (
-            'system_ext/lib64/libwfdnative.so',
             'vendor/lib64/libvpplibrary.so',
             'vendor/lib64/libswiqisettinghelper.so',
             'vendor/lib64/vendor.somc.hardware.swiqi@1.0-impl.so',
@@ -101,8 +104,6 @@ blob_fixups: blob_fixups_user_type = {
             'vendor/lib64/libdpps.so',
         ): blob_fixup()
             .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
-        'system_ext/lib64/libwfdnative.so': blob_fixup()
-            .add_needed('libinput_shim.so'),
 }  # fmt: skip
 
 lib_fixups: lib_fixups_user_type = {
