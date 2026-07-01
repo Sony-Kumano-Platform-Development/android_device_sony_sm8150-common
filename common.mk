@@ -287,6 +287,9 @@ PRODUCT_PACKAGES += \
     libipanat \
     liboffloadhal
 
+# ION
+$(call soong_config_set_bool,libion,legacy_impl,true)
+
 # Lineage Health
 PRODUCT_PACKAGES += \
     vendor.lineage.health-service.default
