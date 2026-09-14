@@ -1,0 +1,33 @@
+# Sony's camera service.  It is the client side of the cacao HIDL pair the
+# vendor camera provider implements, and it publishes a binder service the
+# camera apps reach through libcacao_client.
+type cacaoserver, domain, coredomain;
+type cacaoserver_exec, system_file_type, exec_type, file_type;
+
+init_daemon_domain(cacaoserver)
+
+binder_use(cacaoserver)
+hwbinder_use(cacaoserver)
+
+# Reaching a HAL's hwservice directly trips that HAL's own neverallow; the
+# client attribute is the way in.  hal_camera_default itself is a vendor type
+# and not visible from here, and the provider is reached over hwbinder anyway.
+hal_client_domain(cacaoserver, hal_camera)
+hal_client_domain(cacaoserver, hal_graphics_allocator)
+binder_call(cacaoserver, cameraserver)
+
+allow cacaoserver gpu_device:chr_file rw_file_perms;
+allow cacaoserver ion_device:chr_file r_file_perms;
+
+# libcacao_service registers itself with servicemanager as "cacao"; the
+# descriptor on the wire is com.sonymobile.cacao.ICacaoService.
+type cacao_service, service_manager_type;
+add_service(cacaoserver, cacao_service)
+
+# It checks the calling app's camera permission through PermissionController,
+# and retries once a second forever when it cannot reach it - which leaves
+# ICacaoService::connect() never answering and the camera app stuck in a
+# binder call on its camera device thread until the seven second resume
+# timeout fires.
+allow cacaoserver permission_service:service_manager find;
+binder_call(cacaoserver, system_server)

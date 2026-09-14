@@ -1,0 +1,6 @@
+# The Sony camera apps (com.sonyericsson.android.camera and the addons) reach
+# cacaoserver through libcacao_client, which libimageprocessorjni pulls in.
+# Not app_api_service: nothing outside these apps has any use for it.
+allow priv_app cacao_service:service_manager find;
+binder_call(priv_app, cacaoserver)
+binder_call(cacaoserver, priv_app)
