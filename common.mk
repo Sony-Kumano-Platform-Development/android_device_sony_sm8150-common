@@ -315,6 +315,12 @@ PRODUCT_PACKAGES += \
     com.android.nfc_extras \
     Tag
 
+# The stock camera apps expect their runtime permissions to be granted
+# already; see the file for what happens otherwise.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/permissions/default-permissions-sony-camera.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/default-permissions/default-permissions-sony-camera.xml \
+    $(LOCAL_PATH)/sysconfig/sony-camera.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sysconfig/sony-camera.xml
+
 # Partitions
 PRODUCT_PACKAGES += \
     vendor_bt_firmware_mountpoint \
