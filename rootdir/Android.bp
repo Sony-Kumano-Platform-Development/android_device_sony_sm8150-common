@@ -18,6 +18,13 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
+    name: "init.cacaoserver.rc",
+    src: "init.cacaoserver.rc",
+    sub_dir: "init",
+    system_ext_specific: true,
+}
+
+prebuilt_etc {
     name: "init.sony.rc",
     src: "init.sony.rc",
     sub_dir: "init",

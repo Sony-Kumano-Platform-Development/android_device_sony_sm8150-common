@@ -438,3 +438,15 @@ PRODUCT_COPY_FILES += \
 # XperiaParts
 PRODUCT_PACKAGES += \
     XperiaParts
+
+# Cacao
+# The HIDL interfaces cacaoserver links against are still built from source,
+# they are simply not installed because nothing else on system wants them.
+PRODUCT_PACKAGES += \
+    libcacao_shim \
+    android.hardware.camera.provider@2.4 \
+    android.hardware.graphics.allocator@2.0 \
+    android.hardware.graphics.common@1.0 \
+    android.hardware.graphics.mapper@2.0 \
+    android.hidl.manager@1.0 \
+    init.cacaoserver.rc

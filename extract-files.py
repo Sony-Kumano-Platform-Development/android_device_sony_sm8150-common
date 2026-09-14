@@ -83,6 +83,63 @@ blob_fixups: blob_fixups_user_type = {
             'vendor/bin/hw/vendor.semc.hardware.extlight-service.somc',
         ): blob_fixup()
             .replace_needed('android.hardware.light-V1-ndk_platform.so', 'android.hardware.light-V1-ndk.so'),
+        (
+            'system/bin/cacaoserver',
+            'system/lib/libcacao_client.so',
+            'system/lib/libcacao_process_ctrl_gateway.so',
+            'system/lib/libcacao_service.so',
+            'system/lib64/libcacao_client.so',
+            'system/lib64/libcacao_process_ctrl_gateway.so',
+            'system/lib64/libcacao_service.so',
+            'system/lib/vendor.somc.hardware.camera.cacao@1.0.so',
+            'system/lib64/vendor.somc.hardware.camera.cacao@1.0.so',
+            'system/lib/vendor.somc.hardware.camera.cacao@2.0.so',
+            'system/lib64/vendor.somc.hardware.camera.cacao@2.0.so',
+            'system/lib/vendor.somc.hardware.camera.cacao@3.0.so',
+            'system/lib64/vendor.somc.hardware.camera.cacao@3.0.so',
+            'system/lib/vendor.somc.hardware.camera.cacao@3.1.so',
+            'system/lib64/vendor.somc.hardware.camera.cacao@3.1.so',
+            'system/lib/vendor.somc.hardware.camera.cacao@3.2.so',
+            'system/lib64/vendor.somc.hardware.camera.cacao@3.2.so',
+            'system/lib/vendor.somc.hardware.camera.device@1.0.so',
+            'system/lib64/vendor.somc.hardware.camera.device@1.0.so',
+            'system/lib/vendor.somc.hardware.camera.provider@1.0.so',
+            'system/lib64/vendor.somc.hardware.camera.provider@1.0.so',
+        ): blob_fixup()
+            # android.hidl.base@1.0 was folded into libhidlbase and no longer
+            # exists as a library of its own.
+            .replace_needed('android.hidl.base@1.0.so', 'libhidlbase.so')
+            # libhidltransport and libhwbinder went the same way in Android 13.
+            # Both only ever exported six symbols and none of these use any of
+            # them, so the entries are what the build of the day put there
+            # rather than a real dependency - drop them outright.
+            .remove_needed('libhidltransport.so')
+            .remove_needed('libhwbinder.so'),
+        (
+            'system/lib/libcacao_client.so',
+            'system/lib64/libcacao_client.so',
+            'system/lib/libcacao_process_ctrl_gateway.so',
+            'system/lib64/libcacao_process_ctrl_gateway.so',
+        ): blob_fixup()
+            # Parcel::readIntPtr() went away as unused and Surface's
+            # constructor grew a parameter; libcacao_shim/ has both.
+            .add_needed('libcacao_shim.so'),
+        (
+            'system/lib/libcacao_client.so',
+            'system/lib64/libcacao_client.so',
+            'system/lib/libcacao_service.so',
+            'system/lib64/libcacao_service.so',
+        ): blob_fixup()
+            # MemoryHeapBase stopped deriving virtually from BnMemoryHeap, so
+            # the virtual base offsets these read out of its vtable are not
+            # there any more and the sp<> they build lands on nothing.  Point
+            # the constructor at the stand-in in libcacao_shim/, which still
+            # has the inheritance; the name is the same length so the string
+            # can be swapped in place.
+            .binary_regex_replace(
+                b'_ZN7android14MemoryHeapBaseC1E', b'_ZN7android14SomcMemoryHeapC1E'
+            )
+            .add_needed('libcacao_shim.so'),
         'vendor/lib/libsomc_alfortlpserv.so': blob_fixup()
             .add_needed('liblog.so'),
         'vendor/lib/libmorpho_dual_camera.so': blob_fixup()

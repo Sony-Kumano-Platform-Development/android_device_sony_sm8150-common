@@ -172,6 +172,41 @@ vendor/lib/vendor.somc.hardware.camera.cacao@3.0.so
 vendor/lib/vendor.somc.hardware.camera.cacao@3.1.so
 vendor/lib/vendor.somc.hardware.camera.cacao@3.2.so
 
+# Cacao
+# Sony's camera service.  The provider HAL on vendor is its client, and both
+# sides of that HIDL pair have to exist, which is why stock keeps a copy of the
+# interface libraries on each partition.  Everything stays at the path stock
+# uses: libimageprocessorjni, which the camera app loads, links libcacao_client,
+# and the two have to end up in the same linker namespace.
+#
+# The interface libraries carry a suffix because the vendor side already
+# defines modules under those names, and DISABLE_DEPS because the generated
+# shared_libs would then point at the vendor modules and fail on the partition
+# they live in.
+system/bin/cacaoserver
+system/lib/libcacao_client.so;DISABLE_DEPS;DISABLE_CHECKELF
+system/lib64/libcacao_client.so;DISABLE_DEPS;DISABLE_CHECKELF
+system/lib/libcacao_pal.so;DISABLE_DEPS;DISABLE_CHECKELF
+system/lib64/libcacao_pal.so;DISABLE_DEPS;DISABLE_CHECKELF
+system/lib/libcacao_process_ctrl_gateway.so;DISABLE_DEPS;DISABLE_CHECKELF
+system/lib64/libcacao_process_ctrl_gateway.so;DISABLE_DEPS;DISABLE_CHECKELF
+system/lib/libcacao_service.so;DISABLE_DEPS;DISABLE_CHECKELF
+system/lib64/libcacao_service.so;DISABLE_DEPS;DISABLE_CHECKELF
+system/lib/vendor.somc.hardware.camera.cacao@1.0.so;MODULE_SUFFIX=_system;DISABLE_DEPS;DISABLE_CHECKELF
+system/lib64/vendor.somc.hardware.camera.cacao@1.0.so;MODULE_SUFFIX=_system;DISABLE_DEPS;DISABLE_CHECKELF
+system/lib/vendor.somc.hardware.camera.cacao@2.0.so;MODULE_SUFFIX=_system;DISABLE_DEPS;DISABLE_CHECKELF
+system/lib64/vendor.somc.hardware.camera.cacao@2.0.so;MODULE_SUFFIX=_system;DISABLE_DEPS;DISABLE_CHECKELF
+system/lib/vendor.somc.hardware.camera.cacao@3.0.so;MODULE_SUFFIX=_system;DISABLE_DEPS;DISABLE_CHECKELF
+system/lib64/vendor.somc.hardware.camera.cacao@3.0.so;MODULE_SUFFIX=_system;DISABLE_DEPS;DISABLE_CHECKELF
+system/lib/vendor.somc.hardware.camera.cacao@3.1.so;MODULE_SUFFIX=_system;DISABLE_DEPS;DISABLE_CHECKELF
+system/lib64/vendor.somc.hardware.camera.cacao@3.1.so;MODULE_SUFFIX=_system;DISABLE_DEPS;DISABLE_CHECKELF
+system/lib/vendor.somc.hardware.camera.cacao@3.2.so;MODULE_SUFFIX=_system;DISABLE_DEPS;DISABLE_CHECKELF
+system/lib64/vendor.somc.hardware.camera.cacao@3.2.so;MODULE_SUFFIX=_system;DISABLE_DEPS;DISABLE_CHECKELF
+system/lib/vendor.somc.hardware.camera.device@1.0.so;MODULE_SUFFIX=_system;DISABLE_DEPS;DISABLE_CHECKELF
+system/lib64/vendor.somc.hardware.camera.device@1.0.so;MODULE_SUFFIX=_system;DISABLE_DEPS;DISABLE_CHECKELF
+system/lib/vendor.somc.hardware.camera.provider@1.0.so;MODULE_SUFFIX=_system;DISABLE_DEPS;DISABLE_CHECKELF
+system/lib64/vendor.somc.hardware.camera.provider@1.0.so;MODULE_SUFFIX=_system;DISABLE_DEPS;DISABLE_CHECKELF
+
 # Camera
 vendor/camera/CHI08BS1/bokeh_comp.dat
 vendor/camera/CHI08BS1/color_ctrl.dat
@@ -1262,6 +1297,46 @@ vendor/lib64/unnhal-acc-hvx.so
 # NFC
 vendor/etc/init/init.nfc.rc
 vendor/lib64/libpn557_fw.so
+
+# SEMC Camera libraries
+# The permission files name the jars by absolute path, so these have to stay on
+# system.  com.sonyericsson.idd is the one library hardware/sony still builds a
+# stub for, so it is not taken from the dump.  com.google.protobuf-2.3.0 is an
+# AOSP library that was dropped years ago and only Sony still ships, and
+# CinemaPro will not install without it.
+system/framework/com.google.protobuf-2.3.0.jar
+system/etc/permissions/com.google.protobuf-2.3.0.xml
+system/framework/com.sonymobile.camera.addon_impl.jar
+system/etc/permissions/com.sonymobile.camera.addon.xml
+system/framework/com.sonymobile.imageprocessor.bypasscamera_impl.jar
+system/lib/libimageprocessorjni.so
+system/lib64/libimageprocessorjni.so
+system/etc/permissions/com.sonymobile.imageprocessor.xml
+system/etc/permissions/privapp-permissions-sony.xml
+
+# SEMC Camera
+# Sony's own camera, from the last firmware these handsets shipped with, kept
+# at the paths stock uses.  They cannot be de-privileged onto product the way
+# pdx203 does: SemcCameraUI loads libimageprocessorjni, which needs libgui, and
+# only the system namespace reaches that.  privapp-permissions-sony.xml above
+# is what keeps the privileged permissions allowlisted.
+#
+# SemcCameraUI, CameraPanorama and ArtFilterCamera declare
+# com.sonymobile.camera.addon.api as a required uses-library, and CinemaPro
+# declares com.sonyericsson.idd, com.google.protobuf-2.3.0 and com.sony.device.
+# A missing one is not a soft failure: PackageManager refuses the app outright
+# and it never appears.
+system/app/CameraAddonPermission-release/CameraAddonPermission-release.apk;PRESIGNED
+system/app/CameraCommonPermission-release/CameraCommonPermission-release.apk;PRESIGNED
+system/app/CameraExtensionPermission-release/CameraExtensionPermission-release.apk;PRESIGNED
+system/app/ImageProcessorPermission-release/ImageProcessorPermission-release.apk;PRESIGNED
+system/app/SomcCinemaPro-xxhdpi-release/SomcCinemaPro-xxhdpi-release.apk;PRESIGNED
+system/priv-app/ArtFilterCamera-xxhdpi-release/ArtFilterCamera-xxhdpi-release.apk;PRESIGNED
+system/priv-app/CameraCommon/CameraCommon.apk;PRESIGNED
+system/priv-app/CameraPanorama-release/CameraPanorama-release.apk;PRESIGNED
+system/priv-app/SemcCameraUI-xxhdpi-release/SemcCameraUI-xxhdpi-release.apk;PRESIGNED
+system/priv-app/TimeShiftCamera-release/TimeShiftCamera-release.apk;PRESIGNED
+system/priv-app/com.sonymobile.addoncamera.portraitselfie/com.sonymobile.addoncamera.portraitselfie.apk;PRESIGNED
 
 # Peripheral manager
 vendor/bin/pm-proxy

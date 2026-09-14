@@ -1,0 +1,23 @@
+//
+// SPDX-FileCopyrightText: 2026 The WitAqua Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// The two symbols the cacao libraries want that the platform has since
+// dropped or renamed.  Both the 32 and 64 bit copies need them: cacaoserver
+// is 32 bit, and libimageprocessorjni, which the camera app pulls in, is
+// loaded into 64 bit apps.
+cc_library_shared {
+    name: "libcacao_shim",
+    srcs: [
+        "parcel_shim.cpp",
+        "memoryheap_shim.cpp",
+        "surface_shim.cpp",
+    ],
+    shared_libs: [
+        "libbinder",
+        "libgui",
+        "libutils",
+    ],
+    compile_multilib: "both",
+}

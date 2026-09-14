@@ -1,0 +1,15 @@
+#
+# Copyright (C) 2026 The WitAqua Project
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# As stock had it.  It has to stay on system: libimageprocessorjni, which the
+# camera app loads, links libcacao_client, and the two have to end up in the
+# same linker namespace.
+service cacaoserver /system/bin/cacaoserver
+    class main
+    user cameraserver
+    group audio camera input drmrpc
+    ioprio rt 4
+    writepid /dev/cpuset/camera-daemon/tasks /dev/stune/top-app/tasks
