@@ -38,7 +38,6 @@
  */
 
 #include <stdlib.h>
-#include <string.h>
 
 /* Scudo hands anything from about this size to the secondary allocator. */
 #define GUARDED_THRESHOLD (64 * 1024)
@@ -56,8 +55,14 @@ void *wa_mal(size_t size) {
     return malloc(pad(size));
 }
 
-/* calloc.  Padding the element count would round the slack up to a whole
- * element and would lose the overflow check, so do the multiply here. */
+/*
+ * calloc.  Padding the element count would round the slack up to a whole
+ * element and would throw away the overflow check, so do the multiply here and
+ * ask for one object of the padded size.  Going through malloc() and memset()
+ * instead would be worse than useless: calloc() hands back fresh pages that
+ * are already zero and never touches them, and the still image path allocates
+ * buffers by the tens of megabytes.
+ */
 void *wa_cal(size_t n, size_t size) {
     if (n != 0 && size != 0) {
         if (n > (size_t)-1 / size) {
@@ -65,11 +70,7 @@ void *wa_cal(size_t n, size_t size) {
         }
         size_t total = n * size;
         if (total >= GUARDED_THRESHOLD) {
-            void *p = malloc(pad(total));
-            if (p != NULL) {
-                memset(p, 0, total);
-            }
-            return p;
+            return calloc(1, pad(total));
         }
     }
     return calloc(n, size);
