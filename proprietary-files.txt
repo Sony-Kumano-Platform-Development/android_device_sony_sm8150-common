@@ -573,7 +573,12 @@ vendor/lib/libhigh_dynamic_range.so
 vendor/lib/liblights-core.so
 vendor/lib/libmmcamera_faceproc.so;DISABLE_CHECKELF
 vendor/lib/libmmcamera_faceproc2.so
-vendor/lib/libmorpho_dual_camera.so
+# extract-files.py points its three allocator imports at libmorpho_pad, and
+# they keep the @LIBC version the originals carried.  The linker resolves that
+# fine - libmorpho_pad has no verdef, so find_verdef_version_index() returns
+# kVersymGlobal and check_symbol_version() matches - but check_elf_file looks
+# for the version as part of the name and does not find wa_mal@LIBC.
+vendor/lib/libmorpho_dual_camera.so;DISABLE_CHECKELF
 vendor/lib/libmpbase.so
 vendor/lib/libprotobuf-c-idd.so
 vendor/lib/libsnsapi.so

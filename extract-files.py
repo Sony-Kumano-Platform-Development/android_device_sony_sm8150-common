@@ -151,7 +151,17 @@ blob_fixups: blob_fixups_user_type = {
         # and turning bokeh on kills the provider in ~GraphicBuffer.
         'vendor/lib/libmorpho_dual_camera.so': blob_fixup()
             .add_needed('libutils.so')
-            .replace_needed('libui.so', 'libui-v34.so'),
+            .replace_needed('libui.so', 'libui-v34.so')
+            # Its bokeh path reads a few bytes past the end of its own
+            # buffers; libmorpho_pad/ says why that matters now and what the
+            # replacements do.  The names are the same length so the strings
+            # can be swapped in place, and each pattern keeps the NUL in front
+            # so it cannot match the tail of mor_dc_dnn_Heap_malloc and the
+            # two others that end the same way.
+            .binary_regex_replace(b'\x00malloc\x00', b'\x00wa_mal\x00')
+            .binary_regex_replace(b'\x00calloc\x00', b'\x00wa_cal\x00')
+            .binary_regex_replace(b'\x00realloc\x00', b'\x00wa_real\x00')
+            .add_needed('libmorpho_pad.so'),
         'vendor/etc/gps.conf': blob_fixup()
             .binary_regex_replace(b'\x92', b'\x27')
             .regex_replace('XTRA_CA_PATH=/usr/lib/ssl-1.1/certs', 'XTRA_CA_PATH=/system/etc/security/cacerts'),

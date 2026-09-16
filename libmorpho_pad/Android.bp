@@ -1,0 +1,17 @@
+//
+// Copyright (C) 2026 The WitAqua Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libmorpho_pad",
+    srcs: ["morpho_pad.c"],
+    vendor: true,
+    // libmorpho_dual_camera is 32 bit only.
+    compile_multilib: "32",
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}

@@ -445,6 +445,11 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     XperiaParts
 
+# Camera
+# libmorpho_pad/ says what this is for; the provider's init script preloads it.
+PRODUCT_PACKAGES += \
+    libmorpho_pad
+
 # Cacao
 # The HIDL interfaces cacaoserver links against are still built from source,
 # they are simply not installed because nothing else on system wants them.
