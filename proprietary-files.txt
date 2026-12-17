@@ -567,6 +567,7 @@ vendor/lib/libsomc_topporsc.so
 vendor/lib/libsomc_yummyrsc.so
 vendor/lib/libsony_fooddetect.so
 vendor/lib/libsony_naruto.so
+vendor/lib/libswregistrationalgo.so
 vendor/lib/libsymphonypower.so
 vendor/lib/libsys-utils.so
 vendor/lib/local_libcamera_metadata.so
