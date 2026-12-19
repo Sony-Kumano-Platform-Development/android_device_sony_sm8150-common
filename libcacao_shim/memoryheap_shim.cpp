@@ -40,7 +40,7 @@ class __attribute__((visibility("default"))) SomcMemoryHeap : public virtual BnM
 };
 
 SomcMemoryHeap::SomcMemoryHeap(size_t size, uint32_t flags, char const* name)
-    : mHeap(new MemoryHeapBase(size, flags, name)) {}
+    : mHeap(sp<MemoryHeapBase>::make(size, flags, name)) {}
 
 // The blob allocates the object before calling the constructor, with the size
 // android 11 compiled in: operator new(0x70) on 64 bit, operator new(0x38) on

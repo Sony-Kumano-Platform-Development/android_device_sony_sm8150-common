@@ -446,7 +446,7 @@ PRODUCT_PACKAGES += \
     XperiaParts
 
 # Camera
-# libmorpho_pad/ says what this is for; the provider's init script preloads it.
+# libmorpho_dual_camera links this allocator shim directly.
 PRODUCT_PACKAGES += \
     libmorpho_pad
 
@@ -455,9 +455,12 @@ PRODUCT_PACKAGES += \
 # they are simply not installed because nothing else on system wants them.
 PRODUCT_PACKAGES += \
     libcacao_shim \
+    android.hardware.camera.device@1.0 \
     android.hardware.camera.provider@2.4 \
     android.hardware.graphics.allocator@2.0 \
     android.hardware.graphics.common@1.0 \
     android.hardware.graphics.mapper@2.0 \
     android.hidl.manager@1.0 \
     init.cacaoserver.rc
+
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/permissions/privapp-permissions-sony-camera.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-sony-camera.xml
