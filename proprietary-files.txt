@@ -1326,12 +1326,12 @@ product/app/CameraCommonPermission/CameraCommonPermission.apk:system/app/CameraC
 product/app/CameraExtensionPermission/CameraExtensionPermission.apk:system/app/CameraExtensionPermission-release/CameraExtensionPermission-release.apk;PRESIGNED
 product/app/ImageProcessorPermission/ImageProcessorPermission.apk:system/app/ImageProcessorPermission-release/ImageProcessorPermission-release.apk;PRESIGNED
 system/app/SomcCinemaPro-xxhdpi-release/SomcCinemaPro-xxhdpi-release.apk;PRESIGNED
-system/priv-app/ArtFilterCamera-xxhdpi-release/ArtFilterCamera-xxhdpi-release.apk;PRESIGNED
-product/priv-app/CameraCommon/CameraCommon.apk:system/priv-app/CameraCommon/CameraCommon.apk;PRESIGNED
-system/priv-app/CameraPanorama-release/CameraPanorama-release.apk;PRESIGNED
-system/priv-app/SemcCameraUI-xxhdpi-release/SemcCameraUI-xxhdpi-release.apk;PRESIGNED
-system/priv-app/TimeShiftCamera-release/TimeShiftCamera-release.apk;PRESIGNED
-system/priv-app/com.sonymobile.addoncamera.portraitselfie/com.sonymobile.addoncamera.portraitselfie.apk;PRESIGNED
+system/priv-app/ArtFilterCamera-xxhdpi-release/ArtFilterCamera-xxhdpi-release.apk;PRESIGNED;SKIPAPKCHECKS
+product/priv-app/CameraCommon/CameraCommon.apk:system/priv-app/CameraCommon/CameraCommon.apk;PRESIGNED;SKIPAPKCHECKS
+system/priv-app/CameraPanorama-release/CameraPanorama-release.apk;PRESIGNED;SKIPAPKCHECKS
+system/priv-app/SemcCameraUI-xxhdpi-release/SemcCameraUI-xxhdpi-release.apk;PRESIGNED;SKIPAPKCHECKS
+system/priv-app/TimeShiftCamera-release/TimeShiftCamera-release.apk;PRESIGNED;SKIPAPKCHECKS
+system/priv-app/com.sonymobile.addoncamera.portraitselfie/com.sonymobile.addoncamera.portraitselfie.apk;PRESIGNED;SKIPAPKCHECKS
 
 # Peripheral manager
 vendor/bin/pm-proxy
