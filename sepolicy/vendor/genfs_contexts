@@ -1,5 +1,9 @@
 genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-02/c440000.qcom,spmi:qcom,pm8150b@2:qcom,qpnp-smb5/power_supply/battery_ext/wakeup34 u:object_r:sysfs_wakeup:s0
 
+# Dynamic vibration (PM8150B)
+genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-03/c440000.qcom,spmi:qcom,pm8150b@3:qcom,haptics@c000/activate u:object_r:vendor_sysfs_dvs_activate:s0
+genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-03/c440000.qcom,spmi:qcom,pm8150b@3:qcom,haptics@c000/play_mode u:object_r:vendor_sysfs_dvs_mode:s0
+
 # Wakeups
 genfscon sysfs /devices/platform/soc/18800000.qcom,icnss/wakeup/wakeup     u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/171c0000.slim/tavil-slim-pgd/wakeup   u:object_r:sysfs_wakeup:s0

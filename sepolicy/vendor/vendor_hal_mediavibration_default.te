@@ -1,0 +1,10 @@
+# The BEX backend manages the audio mixer, ADM topology and RTAC calibration.
+hal_server_domain(vendor_hal_mediavibration_default, hal_audio)
+
+# Discover qti-haptics via /sys/class/input/input*/name.
+allow vendor_hal_mediavibration_default sysfs:dir { open read };
+allow vendor_hal_mediavibration_default sysfs:file { getattr open read };
+
+# Check the waveform source before activating or stopping the motor.
+allow vendor_hal_mediavibration_default vendor_sysfs_dvs_mode:file { getattr open read };
+allow vendor_hal_mediavibration_default vendor_sysfs_dvs_activate:file { open write };
